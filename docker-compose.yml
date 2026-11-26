@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: interbets
+      POSTGRES_USER: interbets
+      POSTGRES_PASSWORD: interbets
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U interbets -d interbets"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./Backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL_JDBC: jdbc:postgresql://db:5432/interbets
+      DB_USER: interbets
+      DB_PASSWORD: interbets
+      UPLOADS_DIR: /data/uploads
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me-please-32bytes-min!}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SEED_DEMO: ${SEED_DEMO:-false}
+    ports:
+      - "${API_PORT:-8081}:8080"
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    restart: unless-stopped
+    build:
+      context: ./Frontend
+      args:
+        API_URL: http://api:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  uploads:

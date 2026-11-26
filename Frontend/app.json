@@ -1,0 +1,16 @@
+{
+  "name": "interbets-web",
+  "healthchecks": {
+    "web": [
+      {
+        "type": "startup",
+        "name": "site no ar",
+        "description": "Confere se o Next.js responde antes de trocar a versão",
+        "path": "/manifest.webmanifest",
+        "attempts": 10,
+        "wait": 3,
+        "timeout": 5
+      }
+    ]
+  }
+}

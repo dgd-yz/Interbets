@@ -1,0 +1,25 @@
+FROM node:22-alpine AS deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+# Endereço interno da API. É lido na hora do build (os redirecionamentos /api e /uploads
+# ficam gravados no build), então no Dokku é passado com --build-arg.
+ARG API_URL=http://api:8080
+ENV API_URL=$API_URL NEXT_TELEMETRY_DISABLED=1
+RUN npm run build
+
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 NEXT_TELEMETRY_DISABLED=1 TZ=America/Sao_Paulo
+COPY --from=build --chown=node:node /app/public ./public
+COPY --from=build --chown=node:node /app/.next/standalone ./
+COPY --from=build --chown=node:node /app/.next/static ./.next/static
+COPY --chown=node:node app.json ./app.json
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]

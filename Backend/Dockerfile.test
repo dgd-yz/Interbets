@@ -1,0 +1,7 @@
+# Roda os testes unitários sem precisar de JDK/Gradle locais:
+#   docker build -f Backend/Dockerfile.test Backend --progress=plain
+FROM gradle:8.14-jdk21
+WORKDIR /src
+COPY settings.gradle.kts build.gradle.kts ./
+COPY src ./src
+RUN gradle test --no-daemon --console=plain

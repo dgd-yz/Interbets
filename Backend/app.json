@@ -1,0 +1,16 @@
+{
+  "name": "interbets-api",
+  "healthchecks": {
+    "web": [
+      {
+        "type": "startup",
+        "name": "api pronta",
+        "description": "Espera o Spring subir e o Flyway migrar o banco antes de trocar a versão",
+        "path": "/actuator/health/readiness",
+        "attempts": 20,
+        "wait": 5,
+        "timeout": 5
+      }
+    ]
+  }
+}

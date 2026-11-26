@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Identidade "Quadra": a linguagem do ginásio escolar.
+ * Verde-quadra para a interface, painel verde-escuro de placar para os jogos
+ * e amarelo-apito só para o que pede ação ou mostra pontos.
+ */
+:root {
+  --background: #f1f5ef;
+  --surface: #ffffff;
+  --surface-2: #e6eee4;
+  --foreground: #0b2216;
+  --muted: #56695d;
+  --border: #d6e1d3;
+  --primary: #0b7a4b;
+  --primary-strong: #075e39;
+  --primary-foreground: #ffffff;
+  --accent: #dbeee0;
+  --pitch: #06301f;
+  --pitch-2: #0b3f29;
+  --whistle: #ffd23f;
+  --whistle-foreground: #2b2100;
+  --danger: #c93a25;
+}
+
+.dark {
+  --background: #04170f;
+  --surface: #0a2318;
+  --surface-2: #0f2d20;
+  --foreground: #e8f3ec;
+  --muted: #8eac99;
+  --border: #173a2a;
+  --primary: #2bc37a;
+  --primary-strong: #22a867;
+  --primary-foreground: #032013;
+  --accent: #103826;
+  --pitch: #020e09;
+  --pitch-2: #07190f;
+  --whistle: #ffd23f;
+  --whistle-foreground: #2b2100;
+  --danger: #ff6b57;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-pitch: var(--pitch);
+  --color-pitch-2: var(--pitch-2);
+  --color-whistle: var(--whistle);
+  --color-whistle-foreground: var(--whistle-foreground);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-big-shoulders);
+}
+
+/* Acessibilidade: foco visível por teclado e menos movimento quando o sistema pede. */
+:focus-visible {
+  outline: 2px solid var(--whistle);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-figtree), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Números de placar: largura fixa para não "pular" quando mudam. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Confirmação de palpite: o apito "pisca" uma vez em resposta ao toque. */
+@keyframes whistle-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.animate-pop {
+  animation: whistle-pop 260ms ease-out;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.animate-live {
+  animation: live-pulse 1.6s ease-in-out infinite;
+}

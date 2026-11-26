@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: interbets-api
+  datasource:
+    url: ${DATABASE_URL_JDBC:jdbc:postgresql://localhost:5432/interbets}
+    username: ${DB_USER:interbets}
+    password: ${DB_PASSWORD:interbets}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+app:
+  uploads-dir: ${UPLOADS_DIR:./data/uploads}
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-change-me-please-32bytes-min!}
+    ttl-hours: 168
+  cookie-secure: ${COOKIE_SECURE:false}
+  seed-demo: ${SEED_DEMO:false}
+  admin:
+    username: ${ADMIN_USERNAME:}
+    password: ${ADMIN_PASSWORD:}
